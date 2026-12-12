@@ -13,6 +13,7 @@ function Calculadora(){
         impuestos: "",
         costosUtilidad: "",
         gastosVariables: "",
+        gananciaNeta: 0,
     })
 
     const [ingresos, setIngresos] = useState({
@@ -33,6 +34,26 @@ function Calculadora(){
         const {name, value} = e.target
 
         setIngresos((prevIngresos)=> ({...prevIngresos, [name]: value}))
+    }
+
+    const gananciaNeta = ()=> {
+        const totalGastos = Number(gastos.agua) +
+                            Number(gastos.comisiones) +
+                            Number(gastos.costosUtilidad) +
+                            Number(gastos.electricidad) +
+                            Number(gastos.gastosVariables) +
+                            Number(gastos.impuestos) +
+                            Number(gastos.nominaEmpleados) +
+                            Number(gastos.prestamos) +
+                            Number(gastos.renta);
+        
+        const gananciaTotal = Number(ingresos.ingresosAlquiler) +
+                              Number(ingresos.ingresosExtras) +
+                              Number(ingresos.ingresosServicios) +
+                              Number(ingresos.ingresosVentas) +
+                              Number(ingresos.interesesDividendos);
+
+        setGastos((prevGastos)=> ({...prevGastos, gananciaNeta: gananciaTotal - totalGastos}))
     }
 
     return(
@@ -157,6 +178,9 @@ function Calculadora(){
                 onChange={manejoIngresos}
                 />
             </article>
+
+            <h4>Ganancia neta es de: {gastos.gananciaNeta}</h4>
+            <button onClick={gananciaNeta}>Neta</button>
         </div>
     )
 }
