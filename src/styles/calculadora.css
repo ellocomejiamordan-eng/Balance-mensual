@@ -2,7 +2,6 @@
     background-color: white;
     width: 80%;
     min-height: 80vh;
-    box-shadow: 0px 0px 7px 1px black;
     display: flex;
 }
 
@@ -14,6 +13,10 @@
     justify-content: space-between;
 }
 
+.articulo h3 {
+    text-align: center;
+}
+
 .articulo-2 {
     background-color: brown;
     display: flex;
@@ -22,10 +25,36 @@
     justify-content: space-between;
 }
 
+.articulo-2 h3 {
+    text-align: center;
+}
+
 .articulo-3 {
     background-color: rgb(42, 44, 165);
     display: flex;
     flex-grow: 1;
     flex-flow: column;
     justify-content: space-between;
+    width: 80%;
+}
+
+.articulo-3 h3 {
+    text-align: center;
+}
+
+.espacio {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.informacion {
+
+}
+
+.informacion h4 {
+    margin: 0px 0px 0px 10px;
 }
