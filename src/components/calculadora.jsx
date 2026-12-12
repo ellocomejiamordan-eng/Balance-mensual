@@ -13,7 +13,7 @@ function Calculadora(){
         impuestos: "",
         costosUtilidad: "",
         gastosVariables: "",
-        gananciaNeta: 0,
+        gananciaNeta: "",
     })
 
     const [ingresos, setIngresos] = useState({
@@ -21,7 +21,8 @@ function Calculadora(){
         interesesDividendos: "",
         ingresosServicios: "",
         ingresosAlquiler: "",
-        ingresosExtras: ""
+        ingresosExtras: "",
+        margenNeto: ""
     })
 
     const manejoGastos = (e)=> {
@@ -36,23 +37,44 @@ function Calculadora(){
         setIngresos((prevIngresos)=> ({...prevIngresos, [name]: value}))
     }
 
-    const gananciaNeta = ()=> {
-        const totalGastos = Number(gastos.agua) +
-                            Number(gastos.comisiones) +
-                            Number(gastos.costosUtilidad) +
-                            Number(gastos.electricidad) +
-                            Number(gastos.gastosVariables) +
-                            Number(gastos.impuestos) +
-                            Number(gastos.nominaEmpleados) +
-                            Number(gastos.prestamos) +
-                            Number(gastos.renta);
-        
-        const gananciaTotal = Number(ingresos.ingresosAlquiler) +
-                              Number(ingresos.ingresosExtras) +
-                              Number(ingresos.ingresosServicios) +
-                              Number(ingresos.ingresosVentas) +
-                              Number(ingresos.interesesDividendos);
+    //Valores Globales 
+    const totalGastos = Number(gastos.agua) +
+                        Number(gastos.comisiones) +
+                        Number(gastos.costosUtilidad) +
+                        Number(gastos.electricidad) +
+                        Number(gastos.gastosVariables) +
+                        Number(gastos.impuestos) +
+                        Number(gastos.nominaEmpleados) +
+                        Number(gastos.prestamos) +
+                        Number(gastos.renta);
 
+    const gananciaTotal = Number(ingresos.ingresosAlquiler) +
+                        Number(ingresos.ingresosExtras) +
+                        Number(ingresos.ingresosServicios) +
+                        Number(ingresos.ingresosVentas) +
+                        Number(ingresos.interesesDividendos);
+
+    const ejecutar = ()=> {
+        const valorTotal = gananciaTotal - totalGastos;
+
+        const nuevoMargen = Number(((valorTotal/gananciaTotal) * 100).toFixed(2))
+
+        setIngresos((prevIngresos)=> ({
+            ...prevIngresos, 
+            margenNeto: nuevoMargen
+        }))
+
+        setGastos((prevGastos)=> ({
+            ...prevGastos,
+             gananciaNeta: valorTotal
+        }))
+    }
+
+    const margenNeto = ()=> {
+        setIngresos((prevIngresos)=> ({...prevIngresos, margenNeto: Number(((gastos.gananciaNeta/gananciaTotal) * 100).toFixed(2))}))
+    }
+
+    const gananciaNeta = ()=> {
         setGastos((prevGastos)=> ({...prevGastos, gananciaNeta: gananciaTotal - totalGastos}))
     }
 
@@ -179,8 +201,11 @@ function Calculadora(){
                 />
             </article>
 
-            <h4>Ganancia neta es de: {gastos.gananciaNeta}</h4>
-            <button onClick={gananciaNeta}>Neta</button>
+            <article className="articulo-3">
+                <h4>Ganancia neta es de: {gastos.gananciaNeta}</h4>
+                <h4>El margen neto es: {ingresos.margenNeto}%</h4>
+                <button onClick={ejecutar}>Neta</button>
+            </article>
         </div>
     )
 }

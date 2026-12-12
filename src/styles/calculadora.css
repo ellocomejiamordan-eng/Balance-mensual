@@ -21,3 +21,11 @@
     flex-flow: column;
     justify-content: space-between;
 }
+
+.articulo-3 {
+    background-color: rgb(42, 44, 165);
+    display: flex;
+    flex-grow: 1;
+    flex-flow: column;
+    justify-content: space-between;
+}
