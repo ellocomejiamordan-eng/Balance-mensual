@@ -8,23 +8,18 @@ function Calculadora(){
     const [gastos, setGastos] = useState({
         renta: "",
         nominaEmpleados: "",
-        electricidad: "",
-        agua: "",
-        comisiones: "",
+        serviciosBasicos: "",
         prestamos: "",
         impuestos: "",
-        costosProduccion: "",
         gananciaNeta: "",
+        mercanciaNueva: "",
+        otrosGastos: ""
     })
 
     const [ingresos, setIngresos] = useState({
         ingresosVentas: "",
-        interesesDividendos: "",
         ingresosServicios: "",
-        ingresosAlquiler: "",
-        ingresosExtras: "",
-        gananciaUtilidad: "",
-        margenNeto: ""
+        ingresosExtras: ""
     })
 
     const manejoGastos = (e)=> {
@@ -40,42 +35,22 @@ function Calculadora(){
     }
 
     //Valores Globales 
-    const totalGastos = Number(gastos.agua) +
-                        Number(gastos.comisiones) +
-                        Number(gastos.costosProduccion) +
-                        Number(gastos.electricidad) +
+    const totalGastos = Number(gastos.serviciosBasicos) +
+                        Number(gastos.otrosGastos) +
                         Number(gastos.impuestos) +
                         Number(gastos.nominaEmpleados) +
                         Number(gastos.prestamos) +
+                        Number(gastos.mercanciaNueva) +
                         Number(gastos.renta);
 
-    const gananciaTotal = Number(ingresos.ingresosAlquiler) +
-                        Number(ingresos.ingresosExtras) +
-                        Number(ingresos.ingresosServicios) +
-                        Number(ingresos.ingresosVentas) +
-                        Number(ingresos.interesesDividendos);
-
-    const utilidadBruta = Number(ingresos.ingresosVentas) - Number(gastos.costosProduccion)
-
-    const margenBruto = Number((utilidadBruta / Number(ingresos.ingresosVentas)).toFixed(2)) * 100
-
-    const costosFijos = Number(gastos.renta) + Number(gastos.nominaEmpleados) + Number(gastos.prestamos)
-    const costovariable = Number(gastos.costosProduccion) + Number(gastos.comisiones) 
-    const ventas = Number(ingresos.ingresosVentas) 
-
-    const margenContribucion = (ventas - costovariable) / ventas
-
-    const puntoEquilibrio = margenContribucion > 0 ? costosFijos / margenContribucion : 0
-
+                       
+    const gananciaTotal =  Number(ingresos.ingresosExtras) +
+                           Number(ingresos.ingresosServicios) +
+                           Number(ingresos.ingresosVentas) 
+                            
+    //margen bruto
     const ejecutar = ()=> {
         const valorTotal = gananciaTotal - totalGastos;
-
-        const nuevoMargen = Number(((valorTotal/gananciaTotal) * 100).toFixed(2))
-
-        setIngresos((prevIngresos)=> ({
-            ...prevIngresos, 
-            margenNeto: nuevoMargen
-        }))
 
         setGastos((prevGastos)=> ({
             ...prevGastos,
@@ -96,17 +71,17 @@ function Calculadora(){
 
                     <input 
                     type="text"
-                    placeholder="Costo de producción"
-                    name="costosProduccion"
-                    value={gastos.costosProduccion}
+                    placeholder="Renta"
+                    name="renta"
+                    value={gastos.renta}
                     onChange={manejoGastos}
                     />
 
                     <input 
                     type="text"
-                    placeholder="Renta"
-                    name="renta"
-                    value={gastos.renta}
+                    placeholder="Compra de mercancia"
+                    name="mercanciaNueva"
+                    value={gastos.mercanciaNueva}
                     onChange={manejoGastos}
                     />
 
@@ -120,31 +95,15 @@ function Calculadora(){
 
                     <input 
                     type="text"
-                    placeholder="Electricidad"
-                    name="electricidad"
-                    value={gastos.electricidad}
+                    placeholder="Luz, agua o internet"
+                    name="serviciosBasicos"
+                    value={gastos.serviciosBasicos}
                     onChange={manejoGastos}
                     />
 
                     <input 
                     type="text"
-                    placeholder="Agua"
-                    name="agua"
-                    value={gastos.agua}
-                    onChange={manejoGastos}
-                    />
-
-                    <input 
-                    type="text"
-                    placeholder="Comisiones a vendedores"
-                    name="comisiones"
-                    value={gastos.comisiones}
-                    onChange={manejoGastos}
-                    />
-
-                    <input 
-                    type="text"
-                    placeholder="Prestamos"
+                    placeholder="Pago de prestamos"
                     name="prestamos"
                     value={gastos.prestamos}
                     onChange={manejoGastos}
@@ -157,6 +116,14 @@ function Calculadora(){
                     value={gastos.impuestos}
                     onChange={manejoGastos}
                     />
+
+                    <input 
+                    type="text"
+                    placeholder="Otros gastos"
+                    name="otrosGastos"
+                    value={gastos.otrosGastos}
+                    onChange={manejoGastos}
+                    />
                 </article>
 
                 <article className="articulo-2">
@@ -164,17 +131,9 @@ function Calculadora(){
 
                     <input 
                     type="text"
-                    placeholder="Ingresos de ventas"
+                    placeholder="Ventas del mes"
                     name="ingresosVentas"
                     value={ingresos.ingresosVentas}
-                    onChange={manejoIngresos}
-                    />
-
-                    <input 
-                    type="text"
-                    placeholder="Intereses o dividendos"
-                    name="interesesDividendos"
-                    value={ingresos.interesesDividendos}
                     onChange={manejoIngresos}
                     />
 
@@ -188,23 +147,7 @@ function Calculadora(){
 
                     <input 
                     type="text"
-                    placeholder="Ganancia de utilidad o producción"
-                    name="gananciaUtilidad"
-                    value={ingresos.gananciaUtilidad}
-                    onChange={manejoIngresos}
-                    />
-
-                    <input 
-                    type="text"
-                    placeholder="Ingresos por alquiler"
-                    name="ingresosAlquiler"
-                    value={ingresos.ingresosAlquiler}
-                    onChange={manejoIngresos}
-                    />
-
-                    <input 
-                    type="text"
-                    placeholder="Ingresos extras"
+                    placeholder="Otros Ingresos"
                     name="ingresosExtras"
                     value={ingresos.ingresosExtras}
                     onChange={manejoIngresos}
@@ -216,21 +159,11 @@ function Calculadora(){
                         <h3>Balance Total</h3>
                     </div>
                     <div className="informacion">
-                        <h3>Ganancias y gastos</h3>
-                        <h4>Las ganancias son: {gananciaTotal}</h4>
+                        <h4>Las ganancias son: {activo ? gananciaTotal : 0}</h4>
                         <h4>Gastos total: {activo ? totalGastos : 0}</h4>
                         <h4>Ganancia neta es de: { activo ? gastos.gananciaNeta : 0 }</h4>
                     </div>
-                    <div className="informacion">
-                        <h3>Informcación del producto</h3>
-                        <h4>El margen bruto es: {margenBruto > 0 ? margenBruto : 0}%</h4>
-                        <h4>La utilidad bruta (ganancia del producto) es: {activo ? utilidadBruta : 0}</h4>
-                    </div>
-                    <div className="informacion">
-                        <h3>Información del negocio</h3>
-                        <h4>El margen neto es: {ingresos.margenNeto > 1 ? ingresos.margenNeto : 0}%</h4>
-                        <h4>El punto de equilibrio es: {puntoEquilibrio}$</h4>
-                    </div>
+            
                     <button onClick={ejecutar}>Neta</button>
                 </article>
         </div>

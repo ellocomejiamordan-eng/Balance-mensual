@@ -2,6 +2,7 @@ import './App.css'
 import Calculadora from './components/calculadora'
 import {BrowserRouter, Link, Route, Routes} from "react-router"
 import Roi from './components/calculadorROi'
+import UtilidadBruta from './components/UtilidadBruta'
 
 function App() {
   return (
@@ -9,19 +10,23 @@ function App() {
       <BrowserRouter>
         <header className='cabecera'>
           <nav className='barra-navegacion'>
-              <li className='padre-lista'>
+              <ul className='padre-lista'>
+                <Link to="utilidadBruta">
+                  <li>Utilidad Bruta</li>
+                </Link>
                 <Link to="roi">
-                    <ul>Ir a ROI</ul>
+                    <li>Ir a ROI</li>
                 </Link>
                 <Link to="/">
-                  <ul>Balance Total</ul>
+                  <li>Balance Total</li>
                 </Link>
-              </li>
+              </ul>
           </nav>
         </header>
         <Routes>
           <Route path='/' element={<Calculadora />}/>
           <Route path='roi' element={<Roi />}/>
+          <Route path='utilidadBruta' element={<UtilidadBruta />}/>
         </Routes>
       </BrowserRouter>
     </div>
