@@ -22,6 +22,7 @@ function Calculadora(){
         ingresosExtras: ""
     })
 
+
     const manejoGastos = (e)=> {
         const { name, value } = e.target
 
@@ -48,9 +49,15 @@ function Calculadora(){
                            Number(ingresos.ingresosServicios) +
                            Number(ingresos.ingresosVentas) 
                             
-    //margen bruto
+    //margen neto
+    const valorTotal = gananciaTotal - totalGastos;
+    const utilidadBruta = Number(ingresos.ingresosVentas  || 0) - Number(gastos.mercanciaNueva || 0)
+    const ventas = Number(ingresos.ingresosVentas || 0)
+
+    const margenNeto = ((valorTotal / gananciaTotal) * 100).toFixed(2)
+    const margenBruto = ((utilidadBruta / ventas) * 100).toFixed(2) 
+
     const ejecutar = ()=> {
-        const valorTotal = gananciaTotal - totalGastos;
 
         setGastos((prevGastos)=> ({
             ...prevGastos,
@@ -159,9 +166,11 @@ function Calculadora(){
                         <h3>Balance Total</h3>
                     </div>
                     <div className="informacion">
-                        <h4>Las ganancias son: {activo ? gananciaTotal : 0}</h4>
-                        <h4>Gastos total: {activo ? totalGastos : 0}</h4>
-                        <h4>Ganancia neta es de: { activo ? gastos.gananciaNeta : 0 }</h4>
+                        <h4>Las ganancias son: ${activo ? gananciaTotal : 0}</h4>
+                        <h4>Margen neto: {activo ? margenNeto : 0}%</h4>
+                        <h4>Margen bruto: {activo ? margenBruto : 0}%</h4>
+                        <h4>Gastos total: ${activo ? totalGastos : 0}</h4>
+                        <h4>Ganancia neta es de: ${ activo ? gastos.gananciaNeta : 0 }</h4>
                     </div>
             
                     <button onClick={ejecutar}>Neta</button>

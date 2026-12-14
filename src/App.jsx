@@ -15,7 +15,7 @@ function App() {
                   <li>Utilidad Bruta</li>
                 </Link>
                 <Link to="roi">
-                    <li>Ir a ROI</li>
+                    <li>ROI</li>
                 </Link>
                 <Link to="/">
                   <li>Balance Total</li>
