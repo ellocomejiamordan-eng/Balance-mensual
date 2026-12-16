@@ -50,6 +50,7 @@ function Roi (){
                 <h3>Tu ROI</h3>
 
                 <input 
+                type="number"
                 placeholder="Cuanto Invertiste?"
                 value={valor.costoDeLaInversion}
                 onChange={manejador}
@@ -57,6 +58,7 @@ function Roi (){
                 />
 
                 <input 
+                type="number"
                 placeholder="Cuanto Ganaste?"
                 value={valor.ingresosGeneraodos}
                 onChange={manejador}
