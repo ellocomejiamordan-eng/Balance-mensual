@@ -97,6 +97,11 @@
     font-size: 1rem;
     border-radius: 0px 0px 8px 8px;
     margin: 0px 0px 30px 0px;
+    transition: all 0.4s ease-out;
+}
+
+.boton-enviar:active {
+    background-color: #0a0346;
 }
 
 .manejo-boton {
@@ -146,7 +151,7 @@
     }
 
     .articulo {
-        border-radius: 0px 0px 0px 0px;
+        border-radius: 8px 8px 0px 0px;
     }
 
     .articulo-2 input {

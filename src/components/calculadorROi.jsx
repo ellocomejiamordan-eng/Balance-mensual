@@ -1,4 +1,14 @@
 import React, { useState } from "react";
+import "../styles/calculadorROI.css";
+
+const formato = (valor) => {
+    return new Intl.NumberFormat("es-DO", {
+        style: "currency",
+        currency: "DOP",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(valor || 0)
+};
 
 function Roi (){
 
@@ -17,12 +27,14 @@ function Roi (){
     }
 
     //variables globales
-    const costoDeLaInversion = Number(valor.costoDeLaInversion)
-    const ingresosGeneraodos = Number(valor.ingresosGeneraodos)
+    const costoDeLaInversion = Number(valor.costoDeLaInversion || 0)
+    const ingresosGeneraodos = Number(valor.ingresosGeneraodos || 0)
     const gananciaNeta = ingresosGeneraodos - costoDeLaInversion
 
     const resultadoRoi = ()=> {
-        const roi = Number((((ingresosGeneraodos - costoDeLaInversion) / costoDeLaInversion) * 100).toFixed(2))
+        const roi = costoDeLaInversion > 0 
+        ? Number((((ingresosGeneraodos - costoDeLaInversion) / costoDeLaInversion) * 100).toFixed(2))
+        : 0;
 
         setValor((prevValor)=> ({
             ...prevValor,
@@ -33,8 +45,8 @@ function Roi (){
     }
 
     return (
-        <div>
-            <article>
+        <div className="contenedor-ROI">
+            <article className="articulo-ROI">
                 <h3>Tu ROI</h3>
 
                 <input 
@@ -51,12 +63,12 @@ function Roi (){
                 name="ingresosGeneraodos"
                 />
 
-                <button onClick={resultadoRoi}>
-                    Obtener ROI
-                </button>
 
                 <h4>El ROI es de: {valor.resultado}%</h4>
-                <h4>La ganancia neta es de: {activo ? gananciaNeta : 0}</h4>
+                <h4>La ganancia neta es de: {activo ? formato(gananciaNeta) : 0}</h4>
+                <button className="boton-obtener" onClick={resultadoRoi}>
+                    Obtener 
+                </button>
             </article>
         </div>
     )
