@@ -15,7 +15,7 @@
 }
 
 .cabecera {
-    background-color: hotpink;
+    background-color: rgb(21 24 191);
     height: 15vh;
     width: 100%;
     display: flex;
@@ -24,14 +24,18 @@
 
 .barra-navegacion {
     background-color: blueviolet;
-    width: 50%;
+    width: 100%;
     display: flex;
 }
 
 .padre-lista {
-    background-color: cornflowerblue;
+    background-color: rgb(21 24 191);
     display: flex;
     width: 100%;
     justify-content: space-around;
     align-items: center;
+}
+
+.padre-lista li {
+    list-style: none;
 }

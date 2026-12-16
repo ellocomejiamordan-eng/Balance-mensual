@@ -116,6 +116,7 @@ function Calculadora(){
                     onKeyDown={bloquearSignos}
                     />
 
+
                     <input 
                     type="number"
                     placeholder="Compra de mercancia"
@@ -124,7 +125,7 @@ function Calculadora(){
                     onChange={manejoGastos}
                     onKeyDown={bloquearSignos}
                     />
-
+                    
                     <input 
                     type="number"
                     placeholder="Nomina de empleados"
@@ -182,7 +183,7 @@ function Calculadora(){
                     onChange={manejoIngresos}
                     onKeyDown={bloquearSignos}
                     />
-
+                
                     <input 
                     type="number"
                     placeholder="Ingresos por servicios"
@@ -207,18 +208,17 @@ function Calculadora(){
                         <h3>Balance Total</h3>
                     </div>
                     <div className="informacion">
-                        <h4>Las ganancias son: ${activo ? formatearMoneda(gananciaTotal) : 0}</h4>
+                        <h4>Las ganancias: ${activo ? formatearMoneda(gananciaTotal) : 0}</h4>
+                        <h4>Ganancia neta: ${activo ? formatearMoneda(valorTotal) : 0}</h4>
+                        <h4>Gastos total: ${activo ? formatearMoneda(totalGastos) : 0}</h4>
                         <h4>Margen neto: {activo ? margenNeto : 0}%</h4>
                         <h4>Margen bruto: {activo ? margenBruto : 0}%</h4>
-                        <h4>Gastos total: ${activo ? formatearMoneda(totalGastos) : 0}</h4>
-                        <h4>Ganancia neta es de: ${activo ? formatearMoneda(valorTotal) : 0}</h4>
-                    </div>
-                    <div>
                         <h4>Punto de equilibrio: {activo ? formatearMoneda(puntoEquilibrio) : 0}</h4>
                     </div>
-            
-                    <button onClick={ejecutar}>Neta</button>
                 </article>
+                <div className="manejo-boton">
+                    <button className="boton-enviar" onClick={ejecutar}>Calcular</button>
+                </div>
         </div>
     )
 }
