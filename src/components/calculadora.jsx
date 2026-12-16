@@ -116,7 +116,6 @@ function Calculadora(){
                     onKeyDown={bloquearSignos}
                     />
 
-
                     <input 
                     type="number"
                     placeholder="Compra de mercancia"

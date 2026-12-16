@@ -1,4 +1,14 @@
 import React, { useState } from "react";
+import "../styles/utilidadBruta.css"
+
+const formato = (valor) => {
+    return new Intl.NumberFormat("es-DO", {
+        style: "currency",
+        currency: "DOP",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(valor || 0)
+};
 
 function UtilidadBruta(){
 
@@ -24,28 +34,39 @@ function UtilidadBruta(){
         setValores((prevValor)=> ({...prevValor, resultado: utilidadBruta}))
     }
 
+    const bloquearSignos = (e) => {
+        const teclasBloqueadas = ["e", "E", "+", "-", "=", "/", "*", "%", "(", ")"];
+        if (teclasBloqueadas.includes(e.key)) {
+            e.preventDefault(); 
+        }
+    };
+
     return(
-        <div>
-            <article>
+        <div className="container">
+            <article className="articulos">
                 <h3>Utilidad Bruta</h3>
                 
                 <input 
+                type="number"
                 placeholder="Ganancias Ventas"
                 name="ventas"
                 value={valores.ventas}
                 onChange={manejoValores}
+                onKeyDown={bloquearSignos}
                 />
 
                 <input 
+                type="number"
                 placeholder="Precio Producción"
                 name="costo"
                 value={valores.costo}
                 onChange={manejoValores}
+                onKeyDown={bloquearSignos}
                 />
 
-                <button onClick={obtenerUtilidad}>Obtener</button>
+                <h4>La utilidad bruta es de: {formato(valores.resultado)}</h4>
 
-                <h4>La utilidad bruta es de: {valores.resultado}</h4>
+                <button className="boton-envio" onClick={obtenerUtilidad}>Obtener</button>
             </article>
         </div>
     )

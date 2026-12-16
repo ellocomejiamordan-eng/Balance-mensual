@@ -23,7 +23,7 @@
     border: none;
     width: 80%;
     padding: 0px 0px 0px 10px;
-    border-radius: 18px;
+    border-radius: 12px;
 }
 
 .articulo input::placeholder{
@@ -55,7 +55,7 @@
     border: none;
     width: 80%;
     padding: 0px 0px 0px 10px;
-    border-radius: 18px;
+    border-radius: 12px;
 }
 
 .articulo-2 h3 {
@@ -113,7 +113,7 @@
 }
 
 .informacion h4 {
-    margin: 0px 0px 0px 40px;
+    margin: 0px 0px 10px 40px;
 }
 
 .caja-especifica {
